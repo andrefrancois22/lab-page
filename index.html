@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Computational Cognition, Perception, and Memory Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="inner">
+      <nav class="site-nav">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="people.html">People</a>
+        <a href="publications.html">Publications</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to night mode"><i class="fas fa-moon"></i></button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Computational Cognition, Perception, and Memory Lab</h1>
+    <p class="lead-in">Principal Investigator: <a href="people.html#thomas-langlois">Thomas A. Langlois, PhD</a></p>
+
+    <p class="intro">
+      How do human minds resolve the difficult computational trade-offs involved in generating flexible and accurate
+      inferences about the world while remaining so efficient? Understanding the mathematical principles that govern
+      how minds develop efficient psychological representations that support perception, decision-making, memory, and
+      language is a fundamental challenge to our understanding of intelligence writ large, and identifying how brains
+      achieve this remains an open problem.
+    </p>
+
+    <p>My lab's work aims to:</p>
+    <ol class="aims">
+      <li>Identify the efficient coding principles that govern how the brain forms accurate yet efficient perceptual and
+        semantic representations using information theory,</li>
+      <li>Develop new tools to examine how minds deviate from leading AI systems with respect to resolving the same
+        computational trade-offs,</li>
+      <li>Uncover the subjective priors that enable human brains to solve complex cognitive and perceptual tasks using
+        novel experimental methods based on statistical sampling techniques, and</li>
+      <li>Elucidate how biological neurons perform the necessary computations to form accurate yet efficient
+        representations of ambiguous physical signals.</li>
+    </ol>
+    <p>
+      Integrating these approaches has the potential to elucidate the computational principles at the heart of human
+      intelligence, and guide the development of improved AI systems.
+    </p>
+
+    <h2>Ongoing Projects</h2>
+
+    <section class="project">
+      <h3>Estimating Subjective Priors using Statistical Sampling Algorithms</h3>
+      <p>
+        Perceptual systems are able to make rich and accurate inferences about the world efficiently by drawing on
+        subjective priors and rich internal models of the environment. Quantifying these subjective priors can provide
+        unique insights into the covert strategies that intelligent systems use to solve complex cognitive and
+        perceptual tasks, but uncovering their precise structure is challenging because they are not directly
+        observable. Statistical sampling algorithms such as Gibbs sampling, Markov Chain Monte Carlo, and Serial
+        Reproduction are uniquely suited to producing convergent estimates of hidden perceptual priors when cast as
+        experimental design. My lab uses these techniques to obtain detailed convergent estimates of perceptual
+        representations by deploying large-scale web experiments over crowdsourcing platforms.
+      </p>
+      <figure class="project-figure">
+        <img src="images/serial-reproduction-design.svg"
+             alt="Between-subject and within-subject serial reproduction designs: chains of trials across iterations, colored by participant.">
+        <figcaption>
+          <strong>Serial reproduction experiment designs:</strong> The between-subject (left) and within-subject design
+          (right). <em>Between-subject design:</em> Each chain was composed of nodes representing individual trials.
+          Each trial contained a stimulus S<sub>i,j</sub>, delay, and response R<sub>i,j</sub>. Chains contained
+          <em>N</em> = 20 iterations. Each chain began with an initial seed visual stimulus sampled from a uniform
+          distribution, and subsequent nodes in the chain contained the response to the previous node as the stimulus
+          (the “telephone game” procedure). Participants were randomly assigned to trials in different chains and never
+          participated in the same chain twice. <em>Within-subject design:</em> Participants completed entire chains,
+          alternating between nodes in their assigned chains. In this design, no chain contained data from more than a
+          single participant.
+        </figcaption>
+      </figure>
+      <p class="paper-links">
+        <a href="https://www.pnas.org/content/118/13/e2012938118">PNAS 2021</a>
+        <a href="https://www.pnas.org/doi/suppl/10.1073/pnas.2012938118/suppl_file/pnas.2012938118.sapp.pdf">Supplement</a>
+        <a href="https://osf.io/cza25/">Code</a>
+        <a href="https://arxiv.org/pdf/2209.14821.pdf">ICML 2023</a>
+        <a href="files/chapter10.pdf">MIT Press 2023</a>
+      </p>
+    </section>
+
+    <section class="project">
+      <h3>Neural Computations and Representations for Perceptual Inference</h3>
+      <p>
+        Behavioral experiments can reveal subjective priors and spur novel theories of perceptual inference. But how
+        exactly does the brain integrate internal priors with sensory signals during visual perception? Using combined
+        neural and behavioral data from a 2AFC orientation discrimination task performed by macaque monkeys trained to
+        report perceptual judgments of ambiguous visual stimuli under two different stimulus distributions (priors), we
+        identified a neural signal in the spiking activity of neurons in PFC that predicts behavioral markers of both
+        decision biases and perceptual uncertainty. This work provides a window into the neural implementation of
+        hidden Bayesian computations that integrate sensory information with prior expectations during visual
+        perception.
+      </p>
+      <figure class="project-figure">
+        <img src="images/pnas2025-fig4-top.svg"
+             alt="Simulated and observed psychometric functions under two priors, an example accumulation trace with its dynamic range, and median-split analyses by dynamic range.">
+        <figcaption>
+          <strong>Shorter neural excursions result in more biased perceptual decisions.</strong>
+          (<em>Left</em>) We simulated bounded accumulation of ambiguous and nonambiguous sensory evidence under two
+          different prior expectations. In all simulations, the prior influenced the starting point and the drift rate
+          of the accumulation process. Under this process, prior expectations induce a horizontal shift of the
+          psychometric function (blue vs. red) that is larger when the sensory evidence is less reliable (dark vs. light
+          colors). (<em>Center left</em>) Example of a simulated trial that resulted in a choice that was congruent with
+          the prior expectation (black trace), and a trial that resulted in an incongruent choice (gray trace). The
+          dynamic range of the excursion measures the distance traveled between the beginning and end of the
+          accumulation process. (<em>Center right</em>) Median-split analysis of simulated choice behavior under two
+          different prior expectations (blue vs. red). Trials with a smaller dynamic range yield more biased decisions
+          (dark vs. light colors). (<em>Right</em>) Median-split analysis for all low contrast trials in one example
+          recording session. Symbol size reflects number of trials (total: 1,789 trials).
+        </figcaption>
+      </figure>
+      <p class="paper-links">
+        <a href="https://www.pnas.org/doi/10.1073/pnas.2420815122">PNAS 2025</a>
+        <a href="https://www.pnas.org/doi/suppl/10.1073/pnas.2420815122/suppl_file/pnas.2420815122.sapp.pdf">Supplement</a>
+        <a href="https://www.biorxiv.org/content/10.1101/2024.09.23.614567v2.full.pdf">Preprint</a>
+        <a href="https://github.com/andrefrancois22/Bayesian_Inference_PAG">Code</a>
+      </p>
+    </section>
+
+    <section class="project">
+      <h3>Evaluating Theories of Perception and Language using AI and Information Theory</h3>
+      <p>
+        What are the computational pressures that determine how human languages evolve? In particular, what explains
+        how language compresses continuous visual signals into discrete words? These questions are fundamental to our
+        understanding of human cognition and perception. In current work, my lab uses the Information Bottleneck (IB)
+        framework to answer these questions in the context of how human speakers use words to describe rich multi-modal
+        perceptual signals.
+      </p>
+      <figure class="project-figure narrow">
+        <img src="images/cogsci2025-ib-model.svg"
+             alt="Information Bottleneck communication model between a speaker and a listener, the IB objective, and the theoretical bound on the information plane with attested languages and permutations.">
+        <figcaption>
+          <strong>The communication model from (Zaslavsky et al., 2018).</strong> A speaker communicates a meaning
+          <em>m</em>(<em>u</em>) to a listener via a signal <em>w</em> from probabilistic encoder
+          <em>q</em><sub>β</sub>(<em>w</em>|<em>m</em>). The listener must then recover the intended meaning by inverting
+          it via Bayes rule, which results in a meaning reconstruction <em>m̂</em>(<em>u</em>). For communication to
+          succeed, a tradeoff that minimizes complexity while maximizing accuracy must be optimized.
+        </figcaption>
+      </figure>
+      <p class="paper-links">
+        <a href="files/Efficient_Compression_in_Locomotion_Verbs_Across_Languages.pdf">CogSci 2025</a>
+        <a href="files/ThomasLangloisCogsci2025_portrait.pdf">Poster</a>
+      </p>
+    </section>
+
+    <section class="project">
+      <h3>Communicative Efficiency in Human Minds and Machines</h3>
+      <p>
+        Building on past work, my lab is currently exploring the following questions: (1) How do biological minds optimize
+        the trade-off between accuracy and efficiency when developing semantic systems in order to communicate
+        effectively about perceptual (visual) states? and (2) do leading AI models achieve the same trade-offs as human
+        speakers? This work reveals that while leading VLMs tend to achieve near-optimal efficiency / accuracy
+        trade-offs, they are not always aligned with human language. Models fine-tuned on task instructions rather than
+        just free text generation achieve better alignment to human language.
+      </p>
+      <p class="paper-links">
+        <a href="https://openreview.net/pdf?id=rchivz9Xjd">CCN 2026</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    &copy; 2026 Computational Cognition, Perception, and Memory Lab
+  </footer>
+
+</body>
+</html>

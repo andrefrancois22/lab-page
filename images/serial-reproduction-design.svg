@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1910" height="504" viewBox="60 180 1910 504" font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L10,5 L0,9 z" fill="#000"/>
+    </marker>
+    <marker id="arrow-trace" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L10,5 L0,9" fill="none" stroke="#44aa99" stroke-width="1.8"/>
+    </marker>
+    <marker id="arrow-trace-thick" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+      <path d="M0,1 L10,5 L0,9" fill="none" stroke="#44aa99" stroke-width="2"/>
+    </marker>
+
+    <style>
+      .node { stroke: #000; stroke-width: 2; }
+      .p1 { fill: #ddcc77; }
+      .p2 { fill: #9e9e9e; }
+      .p3 { fill: #882255; }
+      .p4 { fill: #332288; }
+      .p5 { fill: #117733; }
+      .p6 { fill: #44aa99; }
+      .px { fill: #999933; }
+      .label { font-size: 16px; fill: #33338f; dominant-baseline: central; }
+      .lbl { font-size: 15px; fill: #000; }
+      .sub { font-size: 10px; }
+      .step { stroke: #000; stroke-width: 1.2; fill: none; }
+      .dots { stroke: #000; stroke-width: 1.2; stroke-dasharray: 1 3; fill: none; }
+      .hdots { stroke: #000; stroke-width: 2.4; stroke-dasharray: 2.4 4.2; fill: none; }
+      .trace { stroke: #44aa99; stroke-width: 1.4; fill: none; }
+      .trace-thick { stroke: #44aa99; stroke-width: 3.2; fill: none; opacity: 0.9; }
+    </style>
+
+    <!-- Vertical connections for one chain -->
+    <g id="links">
+      <line x1="0" y1="265" x2="0" y2="303" class="step" marker-end="url(#arrow)"/>
+      <line x1="0" y1="326" x2="0" y2="402" class="dots"/>
+      <line x1="0" y1="404" x2="0" y2="424" class="step" marker-end="url(#arrow)"/>
+      <line x1="0" y1="447" x2="0" y2="520" class="dots"/>
+      <line x1="0" y1="522" x2="0" y2="542" class="step" marker-end="url(#arrow)"/>
+      <line x1="0" y1="565" x2="0" y2="603" class="step" marker-end="url(#arrow)"/>
+    </g>
+
+    <!-- Everything both designs share: labels, connections, S/R annotations -->
+    <g id="grid">
+      <g class="label" text-anchor="end">
+        <text x="186" y="254">Random seed</text>
+        <text x="186" y="315">Iteration 1</text>
+        <text x="186" y="436">Iteration j</text>
+        <text x="186" y="554">Iteration N-1</text>
+        <text x="186" y="615">Iteration N</text>
+      </g>
+
+      <g class="label" text-anchor="middle">
+        <text x="217" y="664">Chain 1</text>
+        <text x="296" y="664">Chain 2</text>
+        <text x="375" y="664">Chain 3</text>
+        <text x="536" y="664">Chain i</text>
+        <text x="696" y="664">Chain M</text>
+      </g>
+
+      <use href="#links" x="217"/>
+      <use href="#links" x="296"/>
+      <use href="#links" x="375"/>
+      <use href="#links" x="536"/>
+      <use href="#links" x="696"/>
+
+      <path class="hdots" d="M437 254 H482 M437 436 H482 M437 615 H482 M598 254 H642 M583 436 H628 M598 615 H642"/>
+
+      <g class="lbl">
+        <text x="495" y="242">S<tspan class="sub" dy="4">i,1</tspan></text>
+        <text x="551" y="242">R<tspan class="sub" dy="4">i,1</tspan></text>
+        <text x="455" y="303">S<tspan class="sub" dy="4">i,2</tspan><tspan dy="-4"> = R</tspan><tspan class="sub" dy="4">i,1</tspan></text>
+        <text x="551" y="303">R<tspan class="sub" dy="4">i,2</tspan></text>
+        <text x="455" y="424">S<tspan class="sub" dy="4">i,j</tspan><tspan dy="-4"> = R</tspan><tspan class="sub" dy="4">i,j-1</tspan></text>
+        <text x="551" y="424">R<tspan class="sub" dy="4">i,j</tspan></text>
+        <text x="455" y="603">S<tspan class="sub" dy="4">i,N</tspan><tspan dy="-4">= R</tspan><tspan class="sub" dy="4">i,N-1</tspan></text>
+        <text x="551" y="603">R<tspan class="sub" dy="4">i,N</tspan></text>
+
+        <text x="654" y="242">S<tspan class="sub" dy="4">M,1</tspan></text>
+        <text x="710" y="242">R<tspan class="sub" dy="4">M,1</tspan></text>
+        <text x="606" y="303">S<tspan class="sub" dy="4">M,2</tspan><tspan dy="-4"> = R</tspan><tspan class="sub" dy="4">M,1</tspan></text>
+        <text x="711" y="303">R<tspan class="sub" dy="4">M,2</tspan></text>
+        <text x="598" y="424">S<tspan class="sub" dy="4">M,j</tspan><tspan dy="-4"> = R</tspan><tspan class="sub" dy="4">M,j-1</tspan></text>
+        <text x="711" y="424">R<tspan class="sub" dy="4">M,j</tspan></text>
+        <text x="596" y="603">S<tspan class="sub" dy="4">M,N</tspan><tspan dy="-4"> = R</tspan><tspan class="sub" dy="4">M,N-1</tspan></text>
+        <text x="711" y="603">R<tspan class="sub" dy="4">M,N</tspan></text>
+      </g>
+    </g>
+  </defs>
+
+  <!-- Left: between-subject design -->
+  <g id="between">
+    <use href="#grid"/>
+
+    <!-- Rows: seed, 1, j, N-1, N -->
+    <g class="node">
+      <ellipse cx="217" cy="254" rx="17" ry="10" class="p6"/>
+      <ellipse cx="217" cy="315" rx="17" ry="10" class="p5"/>
+      <ellipse cx="217" cy="436" rx="17" ry="10" class="px"/>
+      <ellipse cx="217" cy="554" rx="17" ry="10" class="p3"/>
+      <ellipse cx="217" cy="615" rx="17" ry="10" class="p1"/>
+
+      <ellipse cx="296" cy="254" rx="17" ry="10" class="p4"/>
+      <ellipse cx="296" cy="315" rx="17" ry="10" class="p6"/>
+      <ellipse cx="296" cy="436" rx="17" ry="10" class="p2"/>
+      <ellipse cx="296" cy="554" rx="17" ry="10" class="p1"/>
+      <ellipse cx="296" cy="615" rx="17" ry="10" class="p3"/>
+
+      <ellipse cx="375" cy="254" rx="17" ry="10" class="p5"/>
+      <ellipse cx="375" cy="315" rx="17" ry="10" class="p6"/>
+      <ellipse cx="375" cy="436" rx="17" ry="10" class="px"/>
+      <ellipse cx="375" cy="554" rx="17" ry="10" class="p4"/>
+      <ellipse cx="375" cy="615" rx="17" ry="10" class="p2"/>
+
+      <ellipse cx="536" cy="254" rx="17" ry="10" class="p6"/>
+      <ellipse cx="536" cy="315" rx="17" ry="10" class="p2"/>
+      <ellipse cx="536" cy="436" rx="17" ry="10" class="p3"/>
+      <ellipse cx="536" cy="554" rx="17" ry="10" class="p1"/>
+      <ellipse cx="536" cy="615" rx="17" ry="10" class="p4"/>
+
+      <ellipse cx="696" cy="254" rx="17" ry="10" class="p2"/>
+      <ellipse cx="696" cy="315" rx="17" ry="10" class="p6"/>
+      <ellipse cx="696" cy="436" rx="17" ry="10" class="p5"/>
+      <ellipse cx="696" cy="554" rx="17" ry="10" class="p4"/>
+      <ellipse cx="696" cy="615" rx="17" ry="10" class="p3"/>
+    </g>
+
+    <!-- Participant 6 never repeats a chain -->
+    <path d="M233 247 C 268 222, 335 228, 361 301" class="trace-thick" marker-end="url(#arrow-trace-thick)"/>
+    <path d="M362 323 C 350 336, 328 335, 314 324" class="trace" marker-end="url(#arrow-trace)"/>
+    <path d="M304 305 C 316 232, 465 230, 518 251" class="trace" marker-end="url(#arrow-trace)"/>
+    <path d="M553 250 C 600 224, 662 232, 686 304" class="trace" marker-end="url(#arrow-trace)"/>
+
+    <g class="node">
+      <ellipse cx="872" cy="255" rx="17" ry="10" class="p1"/>
+      <ellipse cx="872" cy="296" rx="17" ry="10" class="p2"/>
+      <ellipse cx="872" cy="337" rx="17" ry="10" class="p3"/>
+      <ellipse cx="872" cy="378" rx="17" ry="10" class="p4"/>
+      <ellipse cx="872" cy="419" rx="17" ry="10" class="p5"/>
+      <ellipse cx="872" cy="460" rx="17" ry="10" class="p6"/>
+    </g>
+    <g class="label">
+      <text x="904" y="255">Participant 1</text>
+      <text x="904" y="296">Participant 2</text>
+      <text x="904" y="337">Participant 3</text>
+      <text x="904" y="378">Participant 4</text>
+      <text x="904" y="419">Participant 5</text>
+      <text x="904" y="460">Participant 6</text>
+    </g>
+  </g>
+
+  <!-- Right: within-subject design -->
+  <g id="within" transform="translate(960 0)">
+    <use href="#grid"/>
+
+    <g class="node">
+      <ellipse cx="217" cy="254" rx="17" ry="10" class="p6"/>
+      <ellipse cx="217" cy="315" rx="17" ry="10" class="p6"/>
+      <ellipse cx="217" cy="436" rx="17" ry="10" class="p6"/>
+      <ellipse cx="217" cy="554" rx="17" ry="10" class="p6"/>
+      <ellipse cx="217" cy="615" rx="17" ry="10" class="p6"/>
+
+      <ellipse cx="296" cy="254" rx="17" ry="10" class="p4"/>
+      <ellipse cx="296" cy="315" rx="17" ry="10" class="p4"/>
+      <ellipse cx="296" cy="436" rx="17" ry="10" class="p4"/>
+      <ellipse cx="296" cy="554" rx="17" ry="10" class="p4"/>
+      <ellipse cx="296" cy="615" rx="17" ry="10" class="p4"/>
+
+      <ellipse cx="375" cy="254" rx="17" ry="10" class="p6"/>
+      <ellipse cx="375" cy="315" rx="17" ry="10" class="p6"/>
+      <ellipse cx="375" cy="436" rx="17" ry="10" class="p6"/>
+      <ellipse cx="375" cy="554" rx="17" ry="10" class="p6"/>
+      <ellipse cx="375" cy="615" rx="17" ry="10" class="p6"/>
+
+      <ellipse cx="536" cy="254" rx="17" ry="10" class="p4"/>
+      <ellipse cx="536" cy="315" rx="17" ry="10" class="p4"/>
+      <ellipse cx="536" cy="436" rx="17" ry="10" class="p4"/>
+      <ellipse cx="536" cy="554" rx="17" ry="10" class="p4"/>
+      <ellipse cx="536" cy="615" rx="17" ry="10" class="p4"/>
+
+      <ellipse cx="696" cy="254" rx="17" ry="10" class="p6"/>
+      <ellipse cx="696" cy="315" rx="17" ry="10" class="p6"/>
+      <ellipse cx="696" cy="436" rx="17" ry="10" class="p6"/>
+      <ellipse cx="696" cy="554" rx="17" ry="10" class="p6"/>
+      <ellipse cx="696" cy="615" rx="17" ry="10" class="p6"/>
+    </g>
+
+    <!-- One participant alternates between its own chains -->
+    <path d="M230 246 C 262 192, 345 196, 367 244" class="trace-thick" marker-end="url(#arrow-trace-thick)"/>
+    <path d="M391 251 C 445 258, 445 302, 393 314" class="trace-thick" marker-end="url(#arrow-trace-thick)"/>
+    <path d="M378 305 C 410 192, 610 160, 687 245" class="trace-thick" marker-end="url(#arrow-trace-thick)"/>
+    <path d="M700 265 C 690 362, 430 372, 236 320" class="trace-thick" marker-end="url(#arrow-trace-thick)"/>
+    <path d="M232 320 C 295 345, 292 402, 235 432" class="trace-thick" marker-end="url(#arrow-trace-thick)"/>
+    <path d="M222 446 C 255 500, 332 492, 366 446" class="trace-thick" marker-end="url(#arrow-trace-thick)"/>
+    <path d="M390 440 C 450 462, 450 522, 392 551" class="trace-thick" marker-end="url(#arrow-trace-thick)"/>
+
+    <g class="node">
+      <ellipse cx="872" cy="255" rx="17" ry="10" class="p4"/>
+      <ellipse cx="872" cy="296" rx="17" ry="10" class="p6"/>
+    </g>
+    <g class="label">
+      <text x="904" y="255">Participant 1</text>
+      <text x="904" y="296">Participant 2</text>
+    </g>
+  </g>
+</svg>
