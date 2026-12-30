@@ -41,8 +41,22 @@ a:hover { text-decoration: underline; }
 .site-header .inner {
   padding: 1.1rem 2vw;
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
 }
+
+.site-logo {
+  display: flex;
+}
+
+.site-logo img {
+  height: 8.7rem;
+  width: auto;
+  max-width: 45vw;
+  object-fit: contain;
+}
+
+[data-theme="dark"] .site-logo img { filter: invert(0.86); }
 
 .site-nav a {
   font-family: var(--sans);
