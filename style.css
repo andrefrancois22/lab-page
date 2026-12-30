@@ -4,6 +4,12 @@
   --accent: #1f4e79;
   --rule: #e4e4e4;
   --bg: #fdfdfc;
+  --sr-p3: #882255;
+  --sr-p4: #332288;
+  --sr-label: #33338f;
+  --pnas-blue: #0000ff;
+  --pnas-g80: #cccccc;
+  --pnas-g70: #b3b3b3;
   --serif: "Merriweather", Georgia, serif;
   --sans: "Lato", "Helvetica Neue", Arial, sans-serif;
 }
@@ -14,6 +20,12 @@
   --accent: #8ab8e6;
   --rule: #34373c;
   --bg: #1b1d21;
+  --sr-p3: #c25a8a;
+  --sr-p4: #7a6fd0;
+  --sr-label: #aab0e8;
+  --pnas-blue: #6f8cff;
+  --pnas-g80: #6a6a6a;
+  --pnas-g70: #7a7a7a;
 }
 
 * { box-sizing: border-box; }
@@ -100,8 +112,20 @@ h1, h2, h3 {
 }
 
 h1 { font-size: 2.1rem; margin: 0 0 0.4rem; }
+h1.lab-name { font-size: 2.35rem; }
 h2 { font-size: 1.35rem; margin: 3.5rem 0 1rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--rule); }
 h3 { font-size: 1.1rem; margin: 2.5rem 0 0.6rem; }
+h3.project-title { font-size: 1.25rem; }
+
+.recruiting {
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--muted);
+  margin: -2rem 0 2.5rem;
+}
+
+.join { margin-top: 3rem; }
 
 .lead-in {
   font-family: var(--sans);
@@ -112,8 +136,9 @@ h3 { font-size: 1.1rem; margin: 2.5rem 0 0.6rem; }
 
 .intro { font-size: 1.05rem; }
 
-ol.aims { padding-left: 1.4rem; }
-ol.aims li { margin-bottom: 0.6rem; }
+ul.aims { padding-left: 1.4rem; list-style: disc; }
+ul.aims li { margin-bottom: 0.6rem; padding-left: 0.3rem; }
+ul.aims li::marker { color: var(--accent); }
 
 /* Projects */
 
@@ -143,10 +168,34 @@ ol.aims li { margin-bottom: 0.6rem; }
   padding: 1rem;
 }
 
+.project-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 1rem;
+  color: var(--text);
+}
+
+.project-figure.smaller svg {
+  width: 70%;
+  margin: 0 auto;
+}
+
 .project-figure.narrow img {
   width: 90%;
   margin: 0 auto;
 }
+
+.project-figure img.ib-day,
+.project-figure img.ib-night {
+  background: transparent;
+}
+
+.project-figure img.ib-night { display: none; }
+
+[data-theme="dark"] .project-figure img.ib-day { display: none; }
+
+[data-theme="dark"] .project-figure img.ib-night { display: block; }
 
 .project-figure figcaption {
   font-family: var(--sans);
@@ -264,11 +313,13 @@ ul.publications strong { font-weight: 700; }
 @media (max-width: 600px) {
   html { font-size: 18px; }
   h1 { font-size: 1.7rem; }
+  h1.lab-name { font-size: 1.9rem; }
   .site-nav a { margin-left: 1rem; }
 }
 
 @media (max-width: 760px) {
-  .project-figure.narrow img { width: 100%; }
+  .project-figure.narrow img,
+  .project-figure.smaller svg { width: 100%; }
   .person { grid-template-columns: 1fr; gap: 1.5rem; }
   .facts { grid-template-columns: 1fr; gap: 0; }
 }
