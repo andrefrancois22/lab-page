@@ -58,6 +58,8 @@ a:hover { text-decoration: underline; }
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
 }
 
 .site-logo {
@@ -193,6 +195,8 @@ a:hover { text-decoration: underline; }
   align-items: center;
   justify-content: flex-end;
   gap: 0.45rem 1.2rem;
+  flex: 1 1 36rem;
+  min-width: min(100%, 36rem);
 }
 
 .site-nav a {
@@ -237,8 +241,10 @@ h1, h2, h3 {
 h1 { font-size: 2.1rem; margin: 0 0 0.4rem; }
 h1.lab-name { font-size: 2.35rem; }
 h2 { font-size: 1.35rem; margin: 3.5rem 0 1rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--rule); }
+h2.projects-heading { font-size: 2.35rem; }
 h3 { font-size: 1.1rem; margin: 2.5rem 0 0.6rem; }
 h3.project-title { font-size: 1.25rem; }
+.project summary h3.project-title { margin: 0; }
 
 .recruiting {
   font-family: var(--sans);
@@ -268,7 +274,40 @@ ul.aims li::marker { color: var(--accent); }
 
 /* Projects */
 
-.project { margin-bottom: 2.5rem; }
+.project { margin: 0; }
+
+.project details {
+  border-bottom: 1px solid var(--rule);
+}
+
+.project summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.project summary::-webkit-details-marker { display: none; }
+
+.project summary::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 0.48rem;
+  height: 0.48rem;
+  border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted);
+  transform: rotate(45deg);
+  transition: transform 0.18s ease;
+}
+
+.project details[open] summary::after {
+  transform: rotate(-135deg);
+}
+
+.project details[open] { padding-bottom: 1.6rem; }
 
 .paper-links {
   font-family: var(--sans);
@@ -444,14 +483,18 @@ sup.cite a:hover { text-decoration: underline; }
   padding: 2rem 1.5rem;
 }
 
+main:has(.project) + .site-footer {
+  border-top: none;
+}
+
 @media (max-width: 900px) {
   .site-header .inner {
-    flex-wrap: wrap;
     row-gap: 0.7rem;
   }
 
   .site-nav {
     width: 100%;
+    min-width: 100%;
     justify-content: flex-start;
   }
 }
@@ -460,6 +503,7 @@ sup.cite a:hover { text-decoration: underline; }
   html { font-size: 18px; }
   h1 { font-size: 1.7rem; }
   h1.lab-name { font-size: 1.9rem; }
+  h2.projects-heading { font-size: 1.9rem; }
 }
 
 @media (max-width: 760px) {
