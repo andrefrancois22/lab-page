@@ -403,7 +403,15 @@ ul.education strong { font-family: var(--sans); font-weight: 400; color: var(--t
 
 ul.publications { list-style: none; padding: 0; margin: 2.5rem 0 0; }
 ul.publications li { margin-bottom: 1.8rem; }
+ul.publications li:target { scroll-margin-top: 1.5rem; }
 ul.publications strong { font-weight: 700; }
+
+sup.cite {
+  font-size: 0.7em;
+  line-height: 0;
+}
+sup.cite a { text-decoration: none; }
+sup.cite a:hover { text-decoration: underline; }
 
 .pub-buttons { margin-top: 0.5rem; }
 
