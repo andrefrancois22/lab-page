@@ -2,6 +2,7 @@
   --text: #1a1a1a;
   --muted: #555;
   --accent: #1f4e79;
+  --recruit: #c1121f;
   --rule: #e4e4e4;
   --bg: #fdfdfc;
   --sr-p3: #882255;
@@ -18,6 +19,7 @@
   --text: #dcdcdc;
   --muted: #a0a0a0;
   --accent: #8ab8e6;
+  --recruit: #ff6b6b;
   --rule: #34373c;
   --bg: #1b1d21;
   --sr-p3: #c25a8a;
@@ -242,9 +244,12 @@ h3.project-title { font-size: 1.25rem; }
   font-family: var(--sans);
   font-size: 1rem;
   font-style: italic;
-  color: var(--muted);
+  color: var(--recruit);
   margin: -2rem 0 2.5rem;
 }
+
+.recruiting a { color: var(--recruit); font-weight: 700; }
+.recruiting a strong { font-weight: 700; }
 
 .join { margin-top: 3rem; }
 
